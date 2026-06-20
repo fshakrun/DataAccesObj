@@ -1,10 +1,18 @@
-INSERT INTO CUSTOMERS
-(name, surname, age, phone_number)
+INSERT INTO PERSONS
+(name, surname, age, phone_number, city_of_living)
 VALUES
-('Alexey', 'Ivanov', 25, '123456789');
+('Alexey',
+ 'Ivanov',
+ 30,
+ '123456789',
+ 'Moscow');
 
 
-INSERT INTO ORDERS
-(date, customer_id, product_name, amount)
+INSERT INTO PERSONS
+(name, surname, age, phone_number, city_of_living)
 VALUES
-('2026-06-16', 1, 'Laptop', 1);
+('Petr',
+ 'Petrov',
+ 35,
+ '987654321',
+ 'SPB');

@@ -1,18 +1,10 @@
-CREATE TABLE IF NOT EXISTS CUSTOMERS (
-    id SERIAL PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS PERSONS
+(
     name VARCHAR(50),
     surname VARCHAR(50),
     age INT,
-    phone_number VARCHAR(20)
-);
+    phone_number VARCHAR(20),
+    city_of_living VARCHAR(50),
 
-
-CREATE TABLE IF NOT EXISTS ORDERS (
-    id SERIAL PRIMARY KEY,
-    date DATE,
-    customer_id INT,
-    product_name VARCHAR(100),
-    amount INT,
-
-    FOREIGN KEY (customer_id) REFERENCES CUSTOMERS(id)
+    PRIMARY KEY(name, surname, age)
 );
