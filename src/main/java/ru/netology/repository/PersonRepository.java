@@ -21,6 +21,7 @@ public class PersonRepository {
     public List<Person> getPersonsByCity(String city) {
 
 
+        // Выборка людей по из Person городу
         return entityManager
                 .createQuery(
                         "select p from Person p where lower(p.cityOfLiving)=lower(:city)",
