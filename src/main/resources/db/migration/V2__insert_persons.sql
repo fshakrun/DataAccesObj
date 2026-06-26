@@ -14,3 +14,8 @@ INSERT INTO persons
 (name, surname, age, phone_number, city_of_living)
 VALUES
 ('Anna','Sidorova',40,'333','Moscow');
+
+INSERT INTO persons
+(name, surname, age, phone_number, city_of_living)
+VALUES
+('Fyodor','Shakrun',39,'123','SPB');

@@ -1,6 +1,5 @@
 package ru.netology;
 
-
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -12,14 +11,11 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
 @SpringBootTest
 class PersonRepositoryTest {
 
-
     @Autowired
     private PersonRepository repository;
-
 
     @Test
     void shouldReturnPersonsByCity() {
@@ -27,9 +23,7 @@ class PersonRepositoryTest {
         List<Person> persons =
                 repository.findAllByCityOfLiving("Moscow");
 
-
         assertFalse(persons.isEmpty());
-
 
         assertTrue(
                 persons.stream()
@@ -39,16 +33,13 @@ class PersonRepositoryTest {
         );
     }
 
-
     @Test
     void shouldReturnPersonsYoungerThanAge() {
 
         List<Person> persons =
                 repository.findAllByAgeLessThanOrderByAgeAsc(35);
 
-
         assertFalse(persons.isEmpty());
-
 
         assertTrue(
                 persons.get(0).getAge()
@@ -57,23 +48,19 @@ class PersonRepositoryTest {
 
     }
 
-
     @Test
     void shouldFindPersonByNameAndSurname() {
 
-
         Optional<Person> person =
                 repository.findByNameAndSurname(
-                        "Alexey",
-                        "Ivanov"
+                        "Fyodor",
+                        "Shakrun"
                 );
-
 
         assertTrue(person.isPresent());
 
-
         assertEquals(
-                "Moscow",
+                "SPB",
                 person.get().getCityOfLiving()
         );
 

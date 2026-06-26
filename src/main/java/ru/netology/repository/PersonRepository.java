@@ -1,23 +1,17 @@
 package ru.netology.repository;
 
-
 import org.springframework.data.jpa.repository.JpaRepository;
 import ru.netology.entity.Person;
 import ru.netology.entity.PersonId;
 
-
 import java.util.List;
 import java.util.Optional;
 
-
 public interface PersonRepository extends JpaRepository<Person, PersonId> {
-
 
     List<Person> findAllByCityOfLiving(String city);
 
-
     List<Person> findAllByAgeLessThanOrderByAgeAsc(Integer age);
-
 
     Optional<Person> findByNameAndSurname(
             String name,

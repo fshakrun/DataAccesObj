@@ -1,6 +1,5 @@
 package ru.netology.controller;
 
-
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -16,15 +15,11 @@ import java.util.Optional;
 @RequestMapping("/persons")
 public class PersonController {
 
-
     private final PersonRepository repository;
-
 
     public PersonController(PersonRepository repository) {
         this.repository = repository;
     }
-
-
 
     @GetMapping("/by-city")
     public List<Person> getByCity(
@@ -35,8 +30,6 @@ public class PersonController {
 
     }
 
-
-
     @GetMapping("/by-age")
     public List<Person> getByAge(
             @RequestParam Integer age
@@ -45,8 +38,6 @@ public class PersonController {
         return repository.findAllByAgeLessThanOrderByAgeAsc(age);
 
     }
-
-
 
     @GetMapping("/by-name")
     public Optional<Person> getByName(
